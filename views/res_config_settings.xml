@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pos_receipt_limiter_config" model="ir.ui.view">
+        <field name="name">pos.receipt.limiter.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref = "point_of_sale.res_config_settings_view_form"></field>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@data-string='Point of sale']" position="inside">
+                <block title="POS Receipt Print Limiter" name="limiter_print_setting">
+                    <setting string="POS Receipt Print Limit Number">
+                        <field name="pos_receipt_limiter"  />
+                    </setting>
+                    <setting string="POS Bill Print Limit Number">
+                        <field name="pos_bill_limiter" />
+                    </setting>
+                     <setting string="Enable In POS Restaurant">
+                        <field name="enable_receipt_limiter_restaurant" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
